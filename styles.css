@@ -1,0 +1,212 @@
+
+    html {
+      color-scheme: dark;
+    }
+
+    html.light {
+      color-scheme: light;
+    }
+
+    body {
+      background-color: #000000;
+      color: #F5F5F7;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Glassmorphism estilo iOS */
+    .ios-glass {
+      background: rgba(28, 28, 30, 0.78);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .ios-card {
+      background: #1C1C1E;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.25s ease;
+    }
+
+    .ios-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(212, 175, 55, 0.45);
+    }
+
+    .ios-btn-active:active {
+      transform: scale(0.96);
+    }
+
+    .stock-watermark {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      z-index: 1;
+      width: 140%;
+      padding: 0.5rem 0;
+      transform: translate(-50%, -50%) rotate(-24deg);
+      border-block: 2px solid rgba(255, 255, 255, 0.65);
+      background: rgba(0, 0, 0, 0.52);
+      color: rgba(255, 255, 255, 0.92);
+      font-size: clamp(0.875rem, 1.3vw, 1.125rem);
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-align: center;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+      pointer-events: none;
+    }
+
+    /* Scrollbar oculta para filtros horizontales */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Animaciones suaves */
+    @keyframes pulse-urgent {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
+    }
+    .animate-urgent {
+      animation: pulse-urgent 2s infinite ease-in-out;
+    }
+
+    html.light body {
+      background-color: #f5f5f7;
+      color: #1f2937;
+    }
+
+    html.light .ios-glass {
+      background: rgba(255, 255, 255, 0.9);
+      border-bottom-color: rgba(15, 23, 42, 0.12);
+    }
+
+    html.light .ios-card {
+      background: #ffffff;
+      border-color: #e5e7eb;
+    }
+
+    html.light .hero-panel {
+      background-image: linear-gradient(135deg, #ffffff, #f3f4f6 55%, #e9edf2);
+      border-color: #e5e7eb;
+    }
+
+    html.light .announcement-bar {
+      background-image: linear-gradient(to right, #f4edda, #fffaf0, #f4edda);
+      color: #59491e;
+    }
+
+    html.light [class~="text-[#F5E6B3]"] {
+      color: #59491e !important;
+    }
+
+    html.light [class~="bg-[#1C1C1E]"] {
+      background-color: #ffffff !important;
+    }
+
+    html.light [class~="bg-[#161618]"] {
+      background-color: #ffffff !important;
+    }
+
+    html.light [class~="bg-[#2C2C2E]"],
+    html.light [class~="bg-[#2C2C2E]/80"],
+    html.light [class~="bg-[#2C2C2E]/70"],
+    html.light [class~="bg-[#2C2C2E]/60"],
+    html.light [class~="bg-[#2C2C2E]/95"] {
+      background-color: #f1f3f5 !important;
+    }
+
+    html.light [class~="bg-[#222225]"] {
+      background-color: #f8f9fa !important;
+    }
+
+    html.light [class~="bg-[#121214]"] {
+      background-color: #e9edf2 !important;
+    }
+
+    html.light [class~="bg-[#3A3A3C]"] {
+      background-color: #e2e6ea !important;
+    }
+
+    html.light [class~="text-white"] {
+      color: #1f2937 !important;
+    }
+
+    html.light [class~="text-gray-200"] {
+      color: #374151 !important;
+    }
+
+    html.light [class~="text-gray-300"] {
+      color: #4b5563 !important;
+    }
+
+    html.light [class~="text-gray-400"],
+    html.light [class~="text-gray-500"] {
+      color: #6b7280 !important;
+    }
+
+    html.light [class~="text-[#D4AF37]"] {
+      color: #80651b !important;
+    }
+
+    html.light [class~="text-[#FF6961]"] {
+      color: #c62828 !important;
+    }
+
+    html.light [class~="text-[#25D366]"] {
+      color: #168443 !important;
+    }
+
+    html.light [class~="border-white/5"],
+    html.light [class~="border-white/10"],
+    html.light [class~="border-white/15"],
+    html.light [class~="border-white/30"] {
+      border-color: rgba(15, 23, 42, 0.12) !important;
+    }
+
+    html.light [class~="placeholder-gray-400"]::placeholder {
+      color: #6b7280 !important;
+      opacity: 1;
+    }
+
+    .theme-toggle:focus-visible {
+      outline: 2px solid #D4AF37;
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 360px) {
+      .store-name {
+        font-size: 0.625rem;
+        letter-spacing: 0;
+      }
+
+      .store-brand {
+        gap: 0.375rem;
+      }
+
+      .store-subtitle {
+        display: none;
+      }
+
+      .header-actions {
+        gap: 0.125rem;
+      }
+
+      .header-actions > button {
+        padding: 0.375rem;
+      }
+
+      .header-actions > button:last-child {
+        gap: 0.25rem;
+        padding: 0.375rem 0.5rem;
+      }
+
+      .header-actions #cartBadge {
+        min-width: 18px;
+        padding-left: 0.25rem;
+        padding-right: 0.25rem;
+      }
+    }

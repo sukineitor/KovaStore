@@ -37,6 +37,63 @@
       transform: scale(0.96);
     }
 
+    .advisor-modal-panel {
+      background: linear-gradient(155deg, #242426, #19191b 72%);
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .advisor-option {
+      background: rgba(255, 255, 255, 0.035);
+      border-color: rgba(255, 255, 255, 0.08);
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .advisor-option:hover {
+      background: rgba(212, 175, 55, 0.08);
+      border-color: rgba(212, 175, 55, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .advisor-option:focus-visible,
+    .advisor-close-btn:focus-visible,
+    .advisor-cancel-btn:focus-visible {
+      outline: 2px solid #D4AF37;
+      outline-offset: 2px;
+    }
+
+    .advisor-close-btn {
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .advisor-close-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+
+    .advisor-cancel-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #e5e7eb;
+    }
+
+    .advisor-cancel-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .advisor-options {
+      min-height: 0;
+      scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+      scrollbar-width: thin;
+    }
+
+    .advisor-options::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .advisor-options::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+    }
+
     .stock-watermark {
       position: absolute;
       top: 50%;
@@ -87,6 +144,39 @@
     html.light .ios-card {
       background: #ffffff;
       border-color: #e5e7eb;
+    }
+
+    html.light .advisor-modal-panel {
+      background: linear-gradient(155deg, #ffffff, #f5f6f8 72%);
+      border-color: rgba(15, 23, 42, 0.12);
+    }
+
+    html.light .advisor-option {
+      background: rgba(15, 23, 42, 0.025);
+      border-color: rgba(15, 23, 42, 0.09);
+    }
+
+    html.light .advisor-option:hover {
+      background: rgba(212, 175, 55, 0.1);
+      border-color: rgba(128, 101, 27, 0.45);
+    }
+
+    html.light .advisor-close-btn {
+      background: rgba(15, 23, 42, 0.06);
+    }
+
+    html.light .advisor-close-btn:hover {
+      background: rgba(15, 23, 42, 0.12);
+      color: #1f2937;
+    }
+
+    html.light .advisor-cancel-btn {
+      background: rgba(15, 23, 42, 0.08);
+      color: #374151;
+    }
+
+    html.light .advisor-cancel-btn:hover {
+      background: rgba(15, 23, 42, 0.13);
     }
 
     html.light .hero-panel {
@@ -175,6 +265,12 @@
     .theme-toggle:focus-visible {
       outline: 2px solid #D4AF37;
       outline-offset: 2px;
+    }
+
+    @media (max-width: 420px) {
+      .advisor-modal-panel > div:nth-child(2) > span:last-child {
+        display: none;
+      }
     }
 
     @media (max-width: 360px) {

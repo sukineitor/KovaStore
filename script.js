@@ -614,6 +614,8 @@
     const ADVISORS = {
       "Yuly Huaman": "51921664649",
       "Carmen Ramirez": "51931115218",
+      "Yaceli Guerrero": "51910296387",
+      "Diana del Rocio": "51948561093",
       "Samy Garcia": "51928847013"
     };
 
@@ -654,6 +656,7 @@
       const modal = document.getElementById('advisorModal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+      document.getElementById('advisorOptions').scrollTop = 0;
       lucide.createIcons();
     }
 

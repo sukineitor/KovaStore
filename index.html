@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kova Store | Parlantes Bluetooth & Perfumes Exclusivos</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
   <script src="script.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -26,9 +28,7 @@
       
       <!-- Logo -->
       <div class="store-brand flex items-center gap-2.5 cursor-pointer" onclick="resetFilters()">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#D4AF37] to-[#8A6D1B] flex items-center justify-center text-black font-extrabold text-lg shadow-lg shadow-[#D4AF37]/20">
-          KS
-        </div>
+        <img src="logo.png" alt="Kova Store" class="w-11 h-11 rounded-full object-cover shadow-lg shadow-[#D4AF37]/20 ring-1 ring-[#D4AF37]/30" />
         <div>
           <h1 class="store-name font-bold text-xs sm:text-lg tracking-tight leading-none text-white whitespace-nowrap">Kova Store</h1>
           <p class="store-subtitle text-[10px] text-gray-400 tracking-widest uppercase mt-0.5">Perú Store</p>
@@ -112,6 +112,19 @@
           </button>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- PROMOCIONES ESPECIALES -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-4">
+    <div class="flex items-center justify-between mb-4">
+      <div>
+        <p class="text-[10px] sm:text-xs font-bold tracking-[0.2em] uppercase text-[#D4AF37]">Ofertas especiales</p>
+        <h2 class="text-lg sm:text-2xl font-bold text-white mt-1">Promociones de perfumes</h2>
+      </div>
+    </div>
+    <div id="promotionsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <!-- Promociones renderizadas por JS -->
     </div>
   </section>
 

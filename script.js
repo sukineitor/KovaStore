@@ -127,6 +127,102 @@
         urgencyText: "¡Agotado!",
         image: "https://i.pinimg.com/736x/ea/64/f0/ea64f004a1d72c174ad817377577ad56.jpg",
         description: "Fresco, ideal para uso diario o citas."
+      },
+      {
+        id: "prf-collage-1",
+        category: "perfumes",
+        tier: "Colección #1",
+        name: "Colección de perfumes #1",
+        price: 99.90,
+        oldPrice: 150.00,
+        stock: 5,
+        urgencyText: "Colección disponible",
+        image: "1.png",
+        description: "Selección especial de perfumes y ofertas exclusivas."
+      },
+      {
+        id: "prf-collage-2",
+        category: "perfumes",
+        tier: "Colección #2",
+        name: "Colección de perfumes #2",
+        price: 99.90,
+        oldPrice: 150.00,
+        stock: 5,
+        urgencyText: "Colección disponible",
+        image: "2.png",
+        description: "Variedad de fragancias premium en presentación collage."
+      },
+      {
+        id: "prf-collage-3",
+        category: "perfumes",
+        tier: "Colección #3",
+        name: "Colección de perfumes #3",
+        price: 99.90,
+        oldPrice: 150.00,
+        stock: 5,
+        urgencyText: "Colección disponible",
+        image: "3.png",
+        description: "Fragancias elegantes para dama y caballero."
+      },
+      {
+        id: "prf-collage-4",
+        category: "perfumes",
+        tier: "Colección #4",
+        name: "Colección de perfumes #4",
+        price: 99.90,
+        oldPrice: 150.00,
+        stock: 5,
+        urgencyText: "Colección disponible",
+        image: "4.png",
+        description: "Selección exclusiva de perfumes y aromas modernos."
+      },
+      {
+        id: "prf-collage-5",
+        category: "perfumes",
+        tier: "Colección #5",
+        name: "Colección de perfumes #5",
+        price: 99.90,
+        oldPrice: 150.00,
+        stock: 5,
+        urgencyText: "Colección disponible",
+        image: "5.png",
+        description: "Nuevas opciones de perfumes para toda ocasión."
+      },
+      {
+        id: "prf-collage-6",
+        category: "perfumes",
+        tier: "Colección #6",
+        name: "Colección de perfumes #6",
+        price: 99.90,
+        oldPrice: 150.00,
+        stock: 5,
+        urgencyText: "Colección disponible",
+        image: "6.png",
+        description: "Fragancias variadas con presentación especial."
+      },
+      {
+        id: "prf-collage-7",
+        category: "perfumes",
+        tier: "Colección #7",
+        name: "Colección de perfumes #7",
+        price: 99.90,
+        oldPrice: 150.00,
+        stock: 5,
+        urgencyText: "Colección disponible",
+        image: "7.png",
+        description: "Colección de perfumes con promociones especiales."
+      },
+      {
+        id: "prf-collage-8",
+        category: "perfumes",
+        tier: "Colección #8",
+        name: "Colección de perfumes #8",
+        price: 99.90,
+        oldPrice: 150.00,
+        stock: 5,
+        urgencyText: "Colección disponible",
+        image: "8.png",
+        description: "Selección final de perfumes premium y elegantes."
       }
     ];
 
@@ -147,6 +243,10 @@
       if (!product.specs) product.specs = details[1];
       if (product.urgencyText === "¡Agotado!") product.stock = 0;
       product.urgencyText = product.stock <= 0 ? "Agotado" : product.stock === 1 ? "¡Última unidad disponible!" : product.stock <= 3 ? `¡Quedan ${product.stock} unidades!` : "Disponible";
+      if (product.id.startsWith("prf-collage-")) {
+        product.tier = "Unidad · S/99.90";
+        product.description = "Cada perfume de esta colección cuesta S/99.90 por unidad.";
+      }
     });
 
     // ESTADO DE LA APLICACIÓN
@@ -157,10 +257,32 @@
       wishlist: JSON.parse(localStorage.getItem('se_wishlist')) || []
     };
 
+    const PROMOTIONS = [
+      {
+        id: "promo-149",
+        name: "2 perfumes por S/149",
+        price: "S/ 149",
+        image: "2 Promoción de perfumes 149.png",
+        description: "Elige dos perfumes de nuestra colección y aprovecha esta promoción especial.",
+        benefit: "Ahorra hasta S/50",
+        items: "2 perfumes a elegir"
+      },
+      {
+        id: "promo-219",
+        name: "3 perfumes por S/219",
+        price: "S/ 219",
+        image: "3 Promoción de Perfumes 219.png",
+        description: "Lleva tres aromas favoritos y disfruta de una combinación a mejor precio.",
+        benefit: "Ahorra hasta S/80",
+        items: "3 perfumes a elegir"
+      }
+    ];
+
     // INICIALIZACIÓN
     document.addEventListener('DOMContentLoaded', () => {
       lucide.createIcons();
       updateThemeToggle();
+      renderPromotions();
       renderProducts();
       updateCartUI();
       updateWishlistBadge();
@@ -223,6 +345,50 @@
       document.getElementById('searchInputDesktop').value = '';
       document.getElementById('searchInputMobile').value = '';
       setMainCategory('all');
+    }
+
+    function renderPromotions() {
+      const grid = document.getElementById('promotionsGrid');
+      if (!grid) return;
+
+      grid.innerHTML = PROMOTIONS.map(promotion => `
+        <article class="ios-card rounded-3xl overflow-hidden group">
+          <button type="button" onclick="askPromotionWhatsApp('${promotion.id}')" class="block w-full text-left">
+            <div class="relative aspect-[4/3] bg-[#121214] overflow-hidden">
+              <img src="${promotion.image}" alt="${promotion.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#D4AF37] text-black">
+                Promoción
+              </span>
+            </div>
+            <div class="p-5">
+              <div class="flex items-center justify-between gap-3">
+                <h3 class="font-bold text-base text-white leading-snug">${promotion.name}</h3>
+                <span class="shrink-0 px-2.5 py-1 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/30 text-[#D4AF37] text-[10px] font-bold">${promotion.benefit}</span>
+              </div>
+              <p class="text-xs text-gray-400 mt-2 leading-relaxed">${promotion.description}</p>
+              <div class="mt-4 pt-4 border-t border-white/10 flex items-center justify-between">
+                <div>
+                  <p class="text-[10px] uppercase tracking-wider text-gray-500 font-bold">${promotion.items}</p>
+                  <span class="text-xl font-extrabold text-[#D4AF37]">${promotion.price}</span>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-[#25D366] text-black text-xs font-extrabold">
+                  <i data-lucide="message-circle" class="w-4 h-4 fill-black"></i>
+                  Elegir asesor
+                </span>
+              </div>
+            </div>
+          </button>
+        </article>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function askPromotionWhatsApp(promotionId) {
+      const promotion = PROMOTIONS.find(item => item.id === promotionId);
+      if (!promotion) return;
+      const subtotal = promotion.id === "promo-149" ? 149 : 219;
+      const itemsList = `🔹 *PROMOCIÓN:* ${promotion.name}\n📦 ${promotion.items}\n✨ ${promotion.description}`;
+      prepareWhatsAppOrder(itemsList, subtotal);
     }
 
     // RENDERIZAR PRODUCTOS

@@ -45,13 +45,30 @@
     .advisor-option {
       background: rgba(255, 255, 255, 0.035);
       border-color: rgba(255, 255, 255, 0.08);
-      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+      transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
     }
 
     .advisor-option:hover {
       background: rgba(212, 175, 55, 0.08);
       border-color: rgba(212, 175, 55, 0.45);
-      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+      transform: translateY(-2px);
+    }
+
+    .advisor-avatar {
+      background: linear-gradient(145deg, rgba(212, 175, 55, 0.22), rgba(212, 175, 55, 0.08));
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      color: #D4AF37;
+    }
+
+    .advisor-arrow {
+      color: #8b8b8d;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .advisor-option:hover .advisor-arrow {
+      color: #D4AF37;
+      transform: translate(2px, -2px);
     }
 
     .advisor-option:focus-visible,
@@ -161,6 +178,15 @@
       border-color: rgba(128, 101, 27, 0.45);
     }
 
+    html.light .advisor-avatar {
+      background: linear-gradient(145deg, rgba(212, 175, 55, 0.2), rgba(212, 175, 55, 0.08));
+      color: #80651b;
+    }
+
+    html.light .advisor-option:hover .advisor-arrow {
+      color: #80651b;
+    }
+
     html.light .advisor-close-btn {
       background: rgba(15, 23, 42, 0.06);
     }
@@ -268,7 +294,7 @@
     }
 
     @media (max-width: 420px) {
-      .advisor-modal-panel > div:nth-child(2) > span:last-child {
+      #advisorModal .advisor-modal-panel > div:nth-child(2) > span:last-child {
         display: none;
       }
     }

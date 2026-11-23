@@ -782,7 +782,8 @@
       "Carmen Ramirez": "51931115218",
       "Yaceli Guerrero": "51910296387",
       "Diana del Rocio": "51948561093",
-      "Samy Garcia": "51928847013"
+      "Samy Garcia": "51928847013",
+      "Helen Huaman": "51917121375"
     };
 
     // Comprar un solo producto: primero se solicita elegir asesor.

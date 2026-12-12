@@ -137,7 +137,7 @@
         oldPrice: 150.00,
         stock: 5,
         urgencyText: "Colección disponible",
-        image: "1.png",
+        image: "assets/images/1.png",
         description: "Selección especial de perfumes y ofertas exclusivas."
       },
       {
@@ -149,7 +149,7 @@
         oldPrice: 150.00,
         stock: 5,
         urgencyText: "Colección disponible",
-        image: "2.png",
+        image: "assets/images/2.png",
         description: "Variedad de fragancias premium en presentación collage."
       },
       {
@@ -161,7 +161,7 @@
         oldPrice: 150.00,
         stock: 5,
         urgencyText: "Colección disponible",
-        image: "3.png",
+        image: "assets/images/3.png",
         description: "Fragancias elegantes para dama y caballero."
       },
       {
@@ -173,7 +173,7 @@
         oldPrice: 150.00,
         stock: 5,
         urgencyText: "Colección disponible",
-        image: "4.png",
+        image: "assets/images/4.png",
         description: "Selección exclusiva de perfumes y aromas modernos."
       },
       {
@@ -185,7 +185,7 @@
         oldPrice: 150.00,
         stock: 5,
         urgencyText: "Colección disponible",
-        image: "5.png",
+        image: "assets/images/5.png",
         description: "Nuevas opciones de perfumes para toda ocasión."
       },
       {
@@ -197,7 +197,7 @@
         oldPrice: 150.00,
         stock: 5,
         urgencyText: "Colección disponible",
-        image: "6.png",
+        image: "assets/images/6.png",
         description: "Fragancias variadas con presentación especial."
       },
       {
@@ -209,7 +209,7 @@
         oldPrice: 150.00,
         stock: 5,
         urgencyText: "Colección disponible",
-        image: "7.png",
+        image: "assets/images/7.png",
         description: "Colección de perfumes con promociones especiales."
       },
       {
@@ -221,7 +221,7 @@
         oldPrice: 150.00,
         stock: 5,
         urgencyText: "Colección disponible",
-        image: "8.png",
+        image: "assets/images/8.png",
         description: "Selección final de perfumes premium y elegantes."
       }
     ];
@@ -262,7 +262,7 @@
         id: "promo-149",
         name: "2 perfumes por S/149",
         price: "S/ 149",
-        image: "2 Promoción de perfumes 149.png",
+        image: "assets/images/2 Promoción de perfumes 149.png",
         description: "Elige dos perfumes de nuestra colección y aprovecha esta promoción especial.",
         benefit: "Ahorra hasta S/50",
         items: "2 perfumes a elegir"
@@ -271,7 +271,7 @@
         id: "promo-219",
         name: "3 perfumes por S/219",
         price: "S/ 219",
-        image: "3 Promoción de Perfumes 219.png",
+        image: "assets/images/3 Promoción de Perfumes 219.png",
         description: "Lleva tres aromas favoritos y disfruta de una combinación a mejor precio.",
         benefit: "Ahorra hasta S/80",
         items: "3 perfumes a elegir"

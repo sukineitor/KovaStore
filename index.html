@@ -1,354 +1,116 @@
 <!DOCTYPE html>
-<html lang="es" class="light">
+<html lang="es-PE">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kova Store | Parlantes Bluetooth & Perfumes Exclusivos</title>
-  <link rel="icon" type="image/png" href="assets/images/logo.png" />
-  <link rel="apple-touch-icon" href="assets/images/logo.png" />
-  <script src="script.js"></script>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kova Store | Perfumes inspirados en grandes fragancias, Perú</title>
+<meta name="description" content="Perfumes Elixir inspirados en fragancias famosas. S/ 99.90 cada uno, 2 por S/ 149 y 3 por S/ 219. Pide por WhatsApp, envíos a todo el Perú.">
+<meta property="og:title" content="Kova Store: 2 perfumes por S/ 149">
+<meta property="og:description" content="Elige entre 45 aromas inspirados en grandes fragancias. Envíos a todo el Perú.">
+<meta property="og:image" content="https://kovastorej.netlify.app/assets/img/compartir.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b0a08">
+<link rel="icon" href="assets/img/icon.png">
+<link rel="apple-touch-icon" href="assets/img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Marcellus&display=swap">
+<link rel="stylesheet" href="assets/tienda.css">
 </head>
-<body class="pb-24 md:pb-12">
-  <div class="seasonal-snow" aria-hidden="true"></div>
+<body>
+<header class="cabecera">
+  <a class="marca" href="./"><img src="assets/img/logo.webp" alt="" width="44" height="44"><span>Kova Store</span></a>
+  <nav aria-label="Principal"><a href="#aromas">Aromas</a><a href="#comprar">Cómo comprar</a><a href="#preguntas">Preguntas</a></nav>
+  <button class="btn btn-linea" data-abrir-pedido><span>Tu pedido (<span data-unidades>0</span>)</span></button>
+</header>
 
-  <!-- BARRA SUPERIOR DE ANUNCIOS (SHOPIFY STYLE) -->
-  <div class="announcement-bar bg-gradient-to-r from-[#1a1608] via-[#2c240d] to-[#1a1608] border-b border-[#D4AF37]/30 py-2 px-4 text-center text-xs sm:text-sm font-medium text-[#F5E6B3]">
-    🔥 <span class="font-bold text-[#D4AF37]">STOCK LIMITADO EN PERÚ:</span> Pide directo por WhatsApp y paga con <span class="underline">Yape, Plin o BCP</span> al confirmar.
-  </div>
-
-  <!-- HEADER GLASSMORPHISM ESTILO iOS -->
-  <header class="sticky top-0 z-40 ios-glass">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
-      
-      <!-- Logo -->
-      <div class="store-brand flex items-center gap-2.5 cursor-pointer" onclick="resetFilters()">
-        <img src="assets/images/logo.png" alt="Kova Store" class="w-11 h-11 rounded-full object-cover shadow-lg shadow-[#D4AF37]/20 ring-1 ring-[#D4AF37]/30" />
-        <div>
-          <h1 class="store-name font-bold text-xs sm:text-lg tracking-tight leading-none text-white whitespace-nowrap">Kova Store</h1>
-          <p class="store-subtitle text-[10px] text-gray-400 tracking-widest uppercase mt-0.5">Perú Store</p>
-        </div>
-      </div>
-
-      <!-- Buscador Desktop -->
-      <div class="hidden md:flex flex-1 max-w-md relative">
-        <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-        <input 
-          type="text" 
-          id="searchInputDesktop"
-          oninput="handleSearch(this.value)"
-          placeholder="Buscar Tronsmart, JBL, Sauvage, Creed..." 
-          class="w-full bg-[#2C2C2E]/80 text-sm text-white placeholder-gray-400 pl-10 pr-4 py-2 rounded-full border border-white/10 focus:outline-none focus:border-[#D4AF37] transition"
-        />
-      </div>
-
-      <!-- Acciones Derecha -->
-      <div class="header-actions flex items-center gap-1.5 sm:gap-3">
-        <button
-          id="themeToggle"
-          type="button"
-          onclick="toggleTheme()"
-          class="theme-toggle p-2.5 rounded-full bg-[#2C2C2E]/70 hover:bg-[#2C2C2E] text-gray-200 transition ios-btn-active"
-          aria-label="Cambiar a modo oscuro"
-          aria-pressed="false"
-          title="Cambiar a modo oscuro">
-          <i id="themeIcon" data-lucide="moon" class="w-5 h-5"></i>
-        </button>
-
-        <!-- Favoritos -->
-        <button onclick="toggleWishlistModal()" class="relative p-2.5 rounded-full bg-[#2C2C2E]/70 hover:bg-[#2C2C2E] text-gray-200 transition ios-btn-active" title="Mis Favoritos">
-          <i data-lucide="heart" class="w-5 h-5"></i>
-          <span id="wishlistBadge" class="hidden absolute -top-1 -right-1 w-4 h-4 rounded-full bg-red-500 text-white text-[10px] font-bold flex items-center justify-center">0</span>
-        </button>
-
-        <!-- Carrito -->
-        <button onclick="toggleCartDrawer()" class="relative flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#D4AF37] hover:bg-[#E5C158] text-black font-semibold text-sm transition shadow-lg shadow-[#D4AF37]/20 ios-btn-active">
-          <i data-lucide="shopping-bag" class="w-4 h-4 stroke-[2.5]"></i>
-          <span class="hidden sm:inline">Carrito</span>
-          <span id="cartBadge" class="bg-black text-[#D4AF37] text-xs font-extrabold px-1.5 py-0.5 rounded-full min-w-[20px] text-center">0</span>
-        </button>
-      </div>
+<main>
+  <section class="portada">
+    <div class="portada-texto">
+      <h1>El aroma que te gusta, sin pagar por la marca</h1>
+      <p>Perfumes Elixir inspirados en <span data-total-aromas>45</span> fragancias famosas. Eliges el tuyo aquí y coordinas la entrega por WhatsApp.</p>
+      <a class="btn btn-oro" href="#aromas">Elegir mi aroma</a>
     </div>
-
-    <!-- Buscador Móvil -->
-    <div class="md:hidden px-4 pb-3">
-      <div class="relative">
-        <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-        <input 
-          type="text" 
-          id="searchInputMobile"
-          oninput="handleSearch(this.value)"
-          placeholder="Buscar parlante o perfume..." 
-          class="w-full bg-[#2C2C2E] text-sm text-white placeholder-gray-400 pl-10 pr-4 py-2 rounded-xl border border-white/10 focus:outline-none focus:border-[#D4AF37]"
-        />
-      </div>
-    </div>
-  </header>
-
-  <!-- HERO NAVIDEÑO -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-4">
-    <div class="hero-panel relative overflow-hidden rounded-3xl border p-6 sm:p-10 lg:p-12">
-      <div class="hero-glow hero-glow-gold" aria-hidden="true"></div>
-      <div class="hero-glow hero-glow-red" aria-hidden="true"></div>
-      <div class="holiday-decor holiday-decor-light" aria-hidden="true">
-        <div class="gift-box gift-box-large">
-          <span class="gift-lid"></span><span class="gift-ribbon"></span><span class="gift-bow"></span>
-        </div>
-        <div class="gift-box gift-box-small">
-          <span class="gift-lid"></span><span class="gift-ribbon"></span><span class="gift-bow"></span>
-        </div>
-        <div class="light-bauble light-bauble-red"></div>
-        <div class="light-bauble light-bauble-gold"></div>
-        <div class="decor-stage"></div>
-      </div>
-      <div class="holiday-decor holiday-decor-dark" aria-hidden="true">
-        <div class="snow-globe">
-          <div class="globe-interior">
-            <div class="globe-tree">
-              <span class="tree-star">✦</span>
-              <span class="tree-tier tree-tier-top"></span>
-              <span class="tree-tier tree-tier-mid"></span>
-              <span class="tree-tier tree-tier-bottom"></span>
-              <span class="tree-trunk"></span>
-              <span class="tree-light tree-light-one"></span>
-              <span class="tree-light tree-light-two"></span>
-              <span class="tree-light tree-light-three"></span>
-            </div>
-            <span class="globe-flake globe-flake-one">✦</span>
-            <span class="globe-flake globe-flake-two">·</span>
-            <span class="globe-flake globe-flake-three">✧</span>
-          </div>
-          <div class="globe-shine"></div>
-          <div class="globe-base"></div>
-        </div>
-      </div>
-      <div class="hero-copy max-w-2xl relative z-10">
-        <span class="seasonal-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold mb-4">
-          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Edición especial de fiestas · Perú
-        </span>
-        <p class="hero-eyebrow">El regalo perfecto sí existe</p>
-        <h2 class="hero-title text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
-          Esta Navidad,<br /><span>regala momentos.</span>
-        </h2>
-        <p class="hero-description mt-3 max-w-lg text-sm sm:text-base leading-relaxed">
-          Sorprende con aromas que enamoran y música que reúne. Encuentra tu favorito y coordina tu pedido por WhatsApp.
-        </p>
-        <div class="hero-perks flex flex-wrap gap-2 mt-5 mb-6">
-          <span><i data-lucide="gift" class="w-3.5 h-3.5"></i> Ideas para regalar</span>
-          <span><i data-lucide="truck" class="w-3.5 h-3.5"></i> Envíos y entrega local</span>
-          <span><i data-lucide="heart" class="w-3.5 h-3.5"></i> Atención personalizada</span>
-        </div>
-        <!-- Selector Principal Estilo iOS Segmented Control -->
-        <div class="category-switch inline-flex p-1.5 rounded-2xl border w-full sm:w-auto">
-          <button onclick="setMainCategory('all')" id="tab-all" class="flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-[#D4AF37] text-black shadow">
-            Todo el Catálogo
-          </button>
-          <button onclick="setMainCategory('parlantes')" id="tab-parlantes" class="flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition text-gray-300 hover:text-white">
-            🔊 Parlantes
-          </button>
-          <button onclick="setMainCategory('perfumes')" id="tab-perfumes" class="flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition text-gray-300 hover:text-white">
-            ✨ Perfumes
-          </button>
-        </div>
-      </div>
-    </div>
+    <img src="assets/img/elixir-intenso.webp" alt="Frasco y caja negra de Elixir Perfumes" width="760" height="815" fetchpriority="high">
   </section>
 
-  <!-- PROMOCIONES ESPECIALES -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-4">
-    <div class="flex items-center justify-between mb-4">
-      <div>
-        <p class="text-[10px] sm:text-xs font-bold tracking-[0.2em] uppercase text-[#D4AF37]">Ofertas especiales</p>
-        <h2 class="text-lg sm:text-2xl font-bold text-white mt-1">Promociones de perfumes</h2>
-      </div>
-    </div>
-    <div id="promotionsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
-      <!-- Promociones renderizadas por JS -->
-    </div>
+  <section class="packs" aria-label="Precios">
+    <div><span>1 perfume</span><b>S/ 99.90</b></div>
+    <div class="mejor"><span>2 perfumes</span><b>S/ 149</b><small>Ahorras S/ 50.80</small></div>
+    <div><span>3 perfumes</span><b>S/ 219</b><small>Ahorras S/ 80.70</small></div>
+    <p>Combina los aromas que quieras. El descuento se aplica solo en tu pedido.</p>
   </section>
 
-  <!-- GRID DE PRODUCTOS -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-    <div class="flex items-center justify-between mb-4">
-      <p id="resultsCount" class="text-xs sm:text-sm text-gray-400">Mostrando productos disponibles</p>
-      <select id="sortSelect" onchange="renderProducts()" class="bg-[#1C1C1E] text-xs sm:text-sm text-gray-200 border border-white/10 rounded-xl px-3 py-1.5 focus:outline-none focus:border-[#D4AF37]">
-        <option value="featured">Destacados</option>
-        <option value="price-asc">Precio: Menor a Mayor</option>
-        <option value="price-desc">Precio: Mayor a Menor</option>
-        <option value="low-stock">¡Últimas Unidades!</option>
-      </select>
-    </div>
-
-    <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-      <!-- Tarjetas renderizadas por JS -->
-    </div>
-
-    <!-- Estado vacío -->
-    <div id="emptyState" class="hidden text-center py-16">
-      <div class="w-16 h-16 rounded-full bg-[#1C1C1E] mx-auto flex items-center justify-center mb-4 text-gray-500">
-        <i data-lucide="search-x" class="w-8 h-8"></i>
+  <section id="aromas">
+    <div class="titulo"><h2>Elige tu aroma</h2><p id="cuenta" aria-live="polite"></p></div>
+    <div class="filtros">
+      <input id="buscar" type="search" placeholder="Busca tu perfume favorito" aria-label="Buscar por aroma o marca">
+      <div role="group" aria-label="Estilo">
+        <button data-filtro="estilo" data-valor="fresco" aria-pressed="false">Fresco</button>
+        <button data-filtro="estilo" data-valor="dulce" aria-pressed="false">Dulce</button>
+        <button data-filtro="estilo" data-valor="intenso" aria-pressed="false">Intenso</button>
       </div>
-      <h3 class="text-lg font-bold text-white">No encontramos coincidencias</h3>
-      <p class="text-sm text-gray-400 mt-1">Intenta buscar con otro nombre o limpia los filtros.</p>
-      <button onclick="resetFilters()" class="mt-4 px-5 py-2 rounded-full bg-[#D4AF37] text-black font-semibold text-sm">Ver todo el catálogo</button>
-    </div>
-  </main>
-
-  <!-- MODAL DE DETALLES DEL PRODUCTO (QUICK VIEW) -->
-  <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-    <div class="bg-[#1C1C1E] border border-white/15 rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl transform transition-all max-h-[90vh] flex flex-col">
-      <div class="flex items-center justify-between px-6 py-4 border-b border-white/10">
-        <span id="modalBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-[#D4AF37]/20 text-[#D4AF37]">Detalle</span>
-        <button onclick="closeProductModal()" class="p-1.5 rounded-full bg-[#2C2C2E] text-gray-300 hover:text-white">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-      
-      <div id="modalBody" class="p-6 overflow-y-auto space-y-5">
-        <!-- Contenido dinámico -->
+      <div role="group" aria-label="Para quién">
+        <button data-filtro="para" data-valor="ella" aria-pressed="false">Para ella</button>
+        <button data-filtro="para" data-valor="el" aria-pressed="false">Para él</button>
       </div>
     </div>
+    <ul id="catalogo" class="catalogo"></ul>
+    <div id="vacio" class="vacio" hidden><p>No tenemos ese aroma en la lista.</p><button id="limpiar" class="btn btn-linea">Ver todos los aromas</button></div>
+  </section>
+
+  <section id="comprar" class="comprar">
+    <h2>Cómo comprar</h2>
+    <ol>
+      <li><h3>Arma tu pedido</h3><p>Agrega uno o más aromas. Desde dos, el precio baja automáticamente.</p></li>
+      <li><h3>Envíalo por WhatsApp</h3><p>Tu asesor confirma si hay stock, cuánto cuesta el envío y qué día llega.</p></li>
+      <li><h3>Paga cuando esté confirmado</h3><p>Aceptamos Yape, Plin y transferencia BCP. Tu pedido llega en unos 4 días.</p></li>
+    </ol>
+  </section>
+
+  <section id="preguntas" class="preguntas">
+    <h2>Preguntas frecuentes</h2>
+    <details><summary>¿Son los perfumes originales de esas marcas?</summary><p>No. Son perfumes de la marca Elixir, con aromas inspirados en fragancias conocidas. Vienen en frasco y caja Elixir, como en las fotos.</p></details>
+    <details><summary>¿Hacen envíos fuera de la ciudad?</summary><p>Sí, a todo el Perú. El costo depende de tu ciudad y tu asesor te lo confirma antes de que pagues.</p></details>
+    <details><summary>¿Cuánto demora?</summary><p>Los perfumes se piden según tu compra y suelen llegar en 4 días. Tu asesor te confirma la fecha para tu ciudad.</p></details>
+    <details><summary>No sé cuál elegir, ¿me ayudan?</summary><p>Usa los filtros Fresco, Dulce e Intenso, o cuéntale a tu asesor qué perfumes te gustan.</p></details>
+    <details><summary>¿Y si tengo un problema con mi pedido?</summary><p>Escríbele a tu asesor con una foto del producto. También puedes registrar un reclamo en nuestro <a href="reclamaciones.html">Libro de Reclamaciones</a>.</p></details>
+  </section>
+</main>
+
+<footer class="pie">
+  <p><b>Kova Store</b> · Perú</p>
+  <p><a href="reclamaciones.html">Libro de Reclamaciones</a></p>
+  <p class="legal">Las marcas mencionadas pertenecen a sus dueños y solo se usan para describir el tipo de aroma. Kova Store y Elixir Perfumes no están afiliados a ellas.</p>
+</footer>
+
+<div id="barra" class="barra" hidden>
+  <button class="btn btn-oro" data-abrir-pedido><span>Ver pedido (<span data-unidades>0</span>)</span><b id="barra-total"></b></button>
+</div>
+
+<dialog id="pedido" class="panel" aria-labelledby="t-pedido">
+  <div class="panel-cabeza"><h2 id="t-pedido">Tu pedido</h2><button data-cerrar class="cerrar" aria-label="Cerrar">×</button></div>
+  <p id="pedido-vacio">Todavía no agregaste ningún aroma.</p>
+  <ul id="lineas" class="lineas"></ul>
+  <div id="pedido-pie">
+    <p id="sugerencia" class="sugerencia"></p>
+    <dl>
+      <div id="ahorro-fila"><dt>Precio normal <s id="normal"></s></dt><dd id="ahorro"></dd></div>
+      <div class="total"><dt>Total sin envío</dt><dd id="total"></dd></div>
+    </dl>
+    <button id="pedir" class="btn btn-wa">Pedir por WhatsApp</button>
+    <p class="nota">Primero confirmamos stock y envío. Después pagas.</p>
   </div>
+</dialog>
 
-  <!-- MODAL DE LISTA DE FAVORITOS (WISHLIST) -->
-  <div id="wishlistModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-    <div class="bg-[#1C1C1E] border border-white/15 rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl max-h-[85vh] flex flex-col">
-      <div class="flex items-center justify-between px-6 py-4 border-b border-white/10">
-        <div class="flex items-center gap-2">
-          <i data-lucide="heart" class="w-5 h-5 text-red-500 fill-red-500"></i>
-          <h3 class="font-bold text-lg text-white">Mis Favoritos</h3>
-        </div>
-        <button onclick="toggleWishlistModal()" class="p-1.5 rounded-full bg-[#2C2C2E] text-gray-300 hover:text-white">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-      <div id="wishlistBody" class="p-6 overflow-y-auto space-y-3">
-        <!-- Lista dinámica -->
-      </div>
-    </div>
-  </div>
+<dialog id="asesores" class="panel chico" aria-labelledby="t-asesores">
+  <div class="panel-cabeza"><h2 id="t-asesores">¿Quién te atiende?</h2><button data-cerrar class="cerrar" aria-label="Cerrar">×</button></div>
+  <p>Se abrirá WhatsApp con tu pedido ya escrito.</p>
+  <ul id="lista-asesores"></ul>
+</dialog>
 
-  <!-- DRAWER LATERAL DEL CARRITO (SHOPIFY + WHATSAPP CHECKOUT) -->
-  <div id="cartOverlay" onclick="toggleCartDrawer()" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden transition-opacity"></div>
-  
-  <aside id="cartDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-[#161618] border-l border-white/10 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
-    
-    <!-- Header Carrito -->
-    <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between bg-[#1C1C1E]">
-      <div class="flex items-center gap-2.5">
-        <i data-lucide="shopping-bag" class="w-5 h-5 text-[#D4AF37]"></i>
-        <h3 class="font-bold text-lg text-white">Tu Pedido</h3>
-        <span id="drawerCount" class="text-xs bg-[#2C2C2E] text-gray-300 px-2 py-0.5 rounded-full">0 ítems</span>
-      </div>
-      <button onclick="toggleCartDrawer()" class="p-2 rounded-full bg-[#2C2C2E] text-gray-300 hover:text-white">
-        <i data-lucide="x" class="w-5 h-5"></i>
-      </button>
-    </div>
-
-    <!-- Lista de Ítems en Carrito -->
-    <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-6 space-y-4">
-      <!-- Ítems dinámicos -->
-    </div>
-
-    <!-- Footer Carrito y Botón Directo a WhatsApp -->
-    <div id="cartFooter" class="p-6 bg-[#1C1C1E] border-t border-white/10 space-y-4">
-      
-      <!-- Desglose de Totales -->
-      <div class="space-y-1.5 text-sm">
-        <div class="flex justify-between text-gray-400">
-          <span>Subtotal seleccionado</span>
-          <span id="cartSubtotal">S/ 0.00</span>
-        </div>
-        <div class="flex justify-between text-base font-extrabold text-white pt-2 border-t border-white/10">
-          <span>Total a Pagar</span>
-          <span id="cartTotal" class="text-[#D4AF37] text-lg">S/ 0.00</span>
-        </div>
-      </div>
-
-      <!-- Aviso de Pago Seguro en WhatsApp -->
-      <div class="p-3 rounded-xl bg-[#25D366]/10 border border-[#25D366]/25 text-[11px] text-gray-300 leading-relaxed">
-        ✅ <strong class="text-white">Sin pasarelas ni tarjetas aquí:</strong> Al pulsar el botón se abrirá tu WhatsApp con el cálculo listo. Pagas por <strong class="text-[#25D366]">Yape, Plin o BCP</strong> enviando tu captura para coordinar el envío.
-      </div>
-
-      <!-- Botón Principal WhatsApp -->
-      <button onclick="checkoutToWhatsApp()" class="w-full py-3.5 px-5 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] text-black font-extrabold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-lg shadow-[#25D366]/25 transition ios-btn-active">
-        <i data-lucide="message-circle" class="w-5 h-5 fill-black"></i>
-        <span>Completar Pedido por WhatsApp</span>
-      </button>
-    </div>
-  </aside>
-
-  <!-- MODAL PARA ELEGIR ASESOR ANTES DE ABRIR WHATSAPP -->
-  <div id="advisorModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 sm:p-6 bg-black/75 backdrop-blur-xl">
-    <div class="advisor-modal-panel w-full max-w-2xl max-h-[90vh] overflow-hidden rounded-[28px] border p-5 sm:p-7 shadow-2xl flex flex-col">
-      <div class="shrink-0 flex items-start justify-between gap-4 mb-6">
-        <div>
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#D4AF37]/10 border border-[#D4AF37]/20 text-[#D4AF37] text-[10px] font-bold tracking-wider uppercase mb-3">
-            <i data-lucide="message-circle" class="w-3 h-3"></i> Atención personalizada
-          </span>
-          <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-white">¿Con quién deseas atenderte?</h3>
-          <p class="text-sm text-gray-400 mt-1.5">Elige un asesor y continúa tu pedido directamente por WhatsApp.</p>
-        </div>
-        <button type="button" onclick="closeAdvisorModal()" class="advisor-close-btn p-2.5 rounded-full text-gray-300 transition" aria-label="Cerrar">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-      <div class="flex items-center gap-2 mb-3 px-1">
-        <i data-lucide="users" class="w-4 h-4 text-[#D4AF37]"></i>
-        <span class="text-xs font-semibold text-gray-300">Nuestros asesores</span>
-        <span class="text-xs text-gray-500">· Toca una tarjeta para iniciar tu atención</span>
-      </div>
-      <div id="advisorOptions" class="advisor-options grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1 min-h-0 overflow-y-auto p-1">
-        <button type="button" onclick="confirmAdvisor('Yuly Huaman')" class="advisor-option w-full min-h-[82px] flex items-center gap-3 text-left p-3.5 rounded-2xl border">
-          <span aria-hidden="true" class="advisor-avatar w-12 h-12 shrink-0 rounded-2xl flex items-center justify-center font-bold text-lg">Y</span>
-          <span class="min-w-0 flex-1"><span class="block font-semibold text-white">Yuly Huaman</span><span class="advisor-phone block text-xs text-gray-400 mt-1">921 664 649</span></span>
-          <i aria-hidden="true" data-lucide="arrow-up-right" class="advisor-arrow w-4 h-4 shrink-0"></i>
-        </button>
-        <button type="button" onclick="confirmAdvisor('Carmen Ramirez')" class="advisor-option w-full min-h-[82px] flex items-center gap-3 text-left p-3.5 rounded-2xl border">
-          <span aria-hidden="true" class="advisor-avatar w-12 h-12 shrink-0 rounded-2xl flex items-center justify-center font-bold text-lg">C</span>
-          <span class="min-w-0 flex-1"><span class="block font-semibold text-white">Carmen Ramirez</span><span class="advisor-phone block text-xs text-gray-400 mt-1">931 115 218</span></span>
-          <i aria-hidden="true" data-lucide="arrow-up-right" class="advisor-arrow w-4 h-4 shrink-0"></i>
-        </button>
-        <button type="button" onclick="confirmAdvisor('Yaceli Guerrero')" class="advisor-option w-full min-h-[82px] flex items-center gap-3 text-left p-3.5 rounded-2xl border">
-          <span aria-hidden="true" class="advisor-avatar w-12 h-12 shrink-0 rounded-2xl flex items-center justify-center font-bold text-lg">Y</span>
-          <span class="min-w-0 flex-1"><span class="block font-semibold text-white">Yaceli Guerrero</span><span class="advisor-phone block text-xs text-gray-400 mt-1">910 296 387</span></span>
-          <i aria-hidden="true" data-lucide="arrow-up-right" class="advisor-arrow w-4 h-4 shrink-0"></i>
-        </button>
-        <button type="button" onclick="confirmAdvisor('Diana del Rocio')" class="advisor-option w-full min-h-[82px] flex items-center gap-3 text-left p-3.5 rounded-2xl border">
-          <span aria-hidden="true" class="advisor-avatar w-12 h-12 shrink-0 rounded-2xl flex items-center justify-center font-bold text-lg">D</span>
-          <span class="min-w-0 flex-1"><span class="block font-semibold text-white">Diana del Rocio</span><span class="advisor-phone block text-xs text-gray-400 mt-1">948 561 093</span></span>
-          <i aria-hidden="true" data-lucide="arrow-up-right" class="advisor-arrow w-4 h-4 shrink-0"></i>
-        </button>
-        <button type="button" onclick="confirmAdvisor('Samy Garcia')" class="advisor-option w-full min-h-[82px] flex items-center gap-3 text-left p-3.5 rounded-2xl border">
-          <span aria-hidden="true" class="advisor-avatar w-12 h-12 shrink-0 rounded-2xl flex items-center justify-center font-bold text-lg">S</span>
-          <span class="min-w-0 flex-1"><span class="block font-semibold text-white">Samy Garcia</span><span class="advisor-phone block text-xs text-gray-400 mt-1">928 847 013</span></span>
-          <i aria-hidden="true" data-lucide="arrow-up-right" class="advisor-arrow w-4 h-4 shrink-0"></i>
-        </button>
-        <button type="button" onclick="confirmAdvisor('Helen Huaman')" class="advisor-option w-full min-h-[82px] flex items-center gap-3 text-left p-3.5 rounded-2xl border">
-          <span aria-hidden="true" class="advisor-avatar w-12 h-12 shrink-0 rounded-2xl flex items-center justify-center font-bold text-lg">H</span>
-          <span class="min-w-0 flex-1"><span class="block font-semibold text-white">Helen Huaman</span><span class="advisor-phone block text-xs text-gray-400 mt-1">917 121 375</span></span>
-          <i aria-hidden="true" data-lucide="arrow-up-right" class="advisor-arrow w-4 h-4 shrink-0"></i>
-        </button>
-      </div>
-      <div class="shrink-0 border-t border-white/10 mt-4 pt-4">
-        <button type="button" onclick="closeAdvisorModal()" class="advisor-cancel-btn w-full py-3 rounded-xl text-sm font-semibold transition">Cancelar</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- TOAST DE NOTIFICACIÓN FLOTANTE ESTILO iOS -->
-  <div id="iosToast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-4">
-    <div class="bg-[#2C2C2E]/95 backdrop-blur-xl border border-white/15 text-white px-4 py-2.5 rounded-full shadow-2xl flex items-center gap-2.5 text-xs sm:text-sm font-medium">
-      <span class="w-2 h-2 rounded-full bg-[#25D366]"></span>
-      <span id="toastText">Producto agregado</span>
-    </div>
-  </div>
-
+<p id="anuncio" class="oculto" aria-live="polite"></p>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/tienda.js"></script>
 </body>
 </html>

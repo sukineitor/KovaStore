@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Libro de Reclamaciones | Kova Store</title>
+<link rel="icon" href="assets/img/icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Marcellus&display=swap">
+<link rel="stylesheet" href="assets/tienda.css">
+</head>
+<body>
+<header class="cabecera"><a class="marca" href="./"><img src="assets/img/logo.webp" alt="" width="44" height="44"><span>Kova Store</span></a><a class="btn btn-linea" href="./">Volver a la tienda</a></header>
+<main class="libro">
+  <h1>Libro de Reclamaciones</h1>
+  <p id="proveedor"></p>
+  <form name="reclamaciones" method="POST" data-netlify="true" netlify-honeypot="web">
+    <input type="hidden" name="form-name" value="reclamaciones">
+    <input type="hidden" name="codigo" id="codigo">
+    <p class="oculto"><label>No llenar <input name="web" tabindex="-1" autocomplete="off"></label></p>
+    <fieldset><legend>Tus datos</legend>
+      <label>Nombre completo <input name="nombre" required autocomplete="name"></label>
+      <label>DNI o carné de extranjería <input name="documento" required></label>
+      <label>Domicilio <input name="domicilio" required autocomplete="street-address"></label>
+      <label>Teléfono <input name="telefono" type="tel" required autocomplete="tel"></label>
+      <label>Correo electrónico <input name="correo" type="email" required autocomplete="email"></label>
+      <label>Si eres menor de edad, nombre de tu padre, madre o apoderado <input name="apoderado"></label>
+    </fieldset>
+    <fieldset><legend>Tu compra</legend>
+      <label>Producto o servicio <input name="producto" required></label>
+      <label>Monto en soles <input name="monto" type="number" min="0" step="0.01" inputmode="decimal"></label>
+    </fieldset>
+    <fieldset><legend>Tu reclamo o queja</legend>
+      <label class="radio"><input type="radio" name="tipo" value="Reclamo" required> Reclamo: no estoy conforme con el producto o servicio</label>
+      <label class="radio"><input type="radio" name="tipo" value="Queja"> Queja: no estoy conforme con la atención</label>
+      <label>Cuéntanos qué pasó <textarea name="detalle" rows="5" required></textarea></label>
+      <label>Qué solución pides <textarea name="pedido" rows="3" required></textarea></label>
+    </fieldset>
+    <button class="btn btn-oro">Enviar</button>
+    <p id="estado" role="status"></p>
+    <p class="nota">Presentar un reclamo no impide acudir a otras vías de solución ni es requisito previo para denunciar ante Indecopi.</p>
+  </form>
+</main>
+<script src="assets/js/config.js"></script>
+<script>
+  const datos = [TIENDA.razonSocial, TIENDA.ruc && `RUC ${TIENDA.ruc}`, TIENDA.direccion].filter(Boolean);
+  document.getElementById("proveedor").textContent = ["Kova Store", ...datos].join(" · ");
+  const form = document.forms.reclamaciones, estado = document.getElementById("estado");
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const boton = form.querySelector("button");
+    const codigo = `KS-${Date.now().toString(36).toUpperCase()}`;
+    form.codigo.value = codigo;
+    boton.disabled = true;
+    estado.textContent = "Enviando…";
+    try {
+      const r = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(new FormData(form)).toString() });
+      if (!r.ok) throw new Error(r.status);
+      form.reset();
+      estado.textContent = `Recibimos tu registro. Tu código es ${codigo}. Guárdalo o toma una captura.`;
+    } catch {
+      estado.textContent = "No se pudo enviar. Revisa tu conexión e inténtalo otra vez. Tus datos siguen en el formulario.";
+    } finally { boton.disabled = false; }
+  });
+</script>
+</body>
+</html>
